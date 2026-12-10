@@ -1,0 +1,178 @@
+# 🧠 Cursor Rules - Backend (Qualidade da Água) - TypeScript
+
+## 📌 CONTEXTO DO PROJETO
+
+Backend para uma plataforma de visualização de indicadores de qualidade da água de rios.
+
+Tecnologias obrigatórias:
+- Node.js
+- Express
+- TypeScript (OBRIGATÓRIO)
+- MySQL
+- Arquitetura em camadas
+
+---
+
+## ⚙️ TYPESCRIPT (REGRA OBRIGATÓRIA)
+
+- Todo código deve ser escrito em TypeScript (.ts)
+- NUNCA usar JavaScript puro
+- Tipar:
+  - requests (Request, Response)
+  - entidades (interfaces ou types)
+  - DTOs
+  - retornos de funções
+
+❌ PROIBIDO:
+- uso de `any` (exceto quando inevitável e justificado)
+- código sem tipagem
+
+---
+
+## 🧱 MODELAGEM DE DADOS (REGRA CRÍTICA)
+
+NUNCA modelar parâmetros ambientais como colunas fixas.
+
+❌ PROIBIDO:
+- ph, turbidez, oxigenio como colunas na tabela `coletas`
+
+✅ OBRIGATÓRIO:
+
+Modelo flexível com as tabelas:
+- rios
+- pontos_coleta
+- coletas
+- parametros
+- resultados_parametros
+
+Regra:
+Cada parâmetro medido deve ser armazenado como UMA LINHA na tabela `resultados_parametros`.
+
+---
+
+## 🏗️ ARQUITETURA
+
+Separação obrigatória:
+
+- controllers → lidam com HTTP
+- services → regras de negócio
+- repositories → acesso ao banco
+- models (ou entities)
+- routes
+- dtos
+
+NUNCA acessar banco diretamente no controller.
+
+---
+
+## 📁 ESTRUTURA ESPERADA
+
+src/
+  controllers/
+  services/
+  repositories/
+  models/
+  dtos/
+  routes/
+  middlewares/
+  config/
+  utils/
+
+---
+
+## 🌐 API
+
+Regras:
+- REST padrão
+- Rotas no plural
+- Resposta padronizada
+
+Formato de resposta:
+
+interface ApiResponse<T> {
+  success: boolean;
+  data: T;
+  message?: string;
+}
+
+---
+
+## 🔄 IMPORTAÇÃO DE DADOS (ETL)
+
+- Criar script em TypeScript
+- Suportar .xlsx e .csv
+- Normalizar nomes de parâmetros
+- Evitar duplicidade (usar upsert)
+
+Sugestões de libs:
+- xlsx
+- csv-parser
+
+---
+
+## 📊 PERFORMANCE
+
+- Criar índices em:
+  - data
+  - ponto_coleta_id
+  - parametro_id
+
+- Evitar N+1 queries
+- Preferir JOINs
+
+---
+
+## 🔐 BOAS PRÁTICAS
+
+- Usar dotenv
+- Middleware global de erro
+- Validação com Zod ou Joi
+- async/await (evitar callbacks)
+
+---
+
+## 🧾 TIPAGEM (OBRIGATÓRIO)
+
+Criar interfaces/types para entidades e DTOs.
+
+Exemplo:
+
+interface Coleta {
+  id: number;
+  data: Date;
+  pontoColetaId: number;
+}
+
+interface ResultadoParametro {
+  coletaId: number;
+  parametroId: number;
+  valor: number;
+}
+
+---
+
+## 🚫 O QUE EVITAR
+
+- Lógica de negócio em controller
+- Uso excessivo de `any`
+- Código sem tipagem
+- Acoplamento forte entre camadas
+
+---
+
+## 🚀 DIFERENCIAIS
+
+Sempre que possível:
+- Implementar cálculo de IQA
+- Criar endpoints prontos para dashboard
+- Preparar dados para gráficos e mapas
+
+---
+
+## 🎯 OBJETIVO FINAL
+
+Gerar código:
+- tipado
+- escalável
+- modular
+- organizado
