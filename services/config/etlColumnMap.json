@@ -1,0 +1,57 @@
+{
+  "fixed": {
+    "rio": ["rio", "rio_nome", "nome_rio", "Rio", "RIO", "bacia", "bacia hidrografica"],
+    "ponto": [
+      "ponto",
+      "pontos",
+      "ponto_id",
+      "id_ponto",
+      "cod_ponto",
+      "Ponto",
+      "Pontos",
+      "PONTO DE COLETA",
+      "ponto de coleta",
+      "estacao",
+      "estação",
+      "codigo ponto"
+    ],
+    "data": [
+      "data",
+      "data_coleta",
+      "date",
+      "Data",
+      "ano de coleta",
+      "ano coleta",
+      "ano",
+      "year"
+    ],
+    "lat": ["lat", "latitude", "Latitude", "lat.", "latitud"],
+    "lng": [
+      "lng",
+      "lon",
+      "long",
+      "longitude",
+      "Longitude",
+      "long.",
+      "longitud",
+      "long."
+    ]
+  },
+  "paramAliases": {
+    "solidos_totais": ["solidos totais", "sólidos totais", "solidos totais (mg/l)"],
+    "temperatura": ["temperatura", "temperatura (c)", "temperatura (°c)"],
+    "turbidez": ["turbidez", "turbidez (ntu)"],
+    "dbo": ["dbo", "dbo (mg/l)"],
+    "p_total": ["p total", "p total (mg/l)", "fosforo total"],
+    "n_total": ["n total", "n total (mg/l)", "nitrogenio total"],
+    "od": ["od", "od (mg/l)", "oxigenio dissolvido", "oxigênio dissolvido"],
+    "ph": ["ph", "pH"],
+    "coliformes": [
+      "colif. termo",
+      "colif termo",
+      "coliformes",
+      "coliformes termotolerantes",
+      "colif. termo (ufc/100ml)"
+    ]
+  }
+}
