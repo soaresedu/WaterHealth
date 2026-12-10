@@ -1,0 +1,14 @@
+:root {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --color-primary: #1a5f7a;
+  --color-primary-dark: #004d5b;
+  --color-teal: #0d9488;
+  --color-bg: #eef3f8;
+  --color-surface: #ffffff;
+  --color-text: #1e293b;
+  --color-muted: #64748b;
+  --color-border: #e2e8f0;
+  --color-danger: #dc2626;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+}

@@ -1,0 +1,49 @@
+{
+  "name": "waterhealth-services",
+  "version": "1.0.0",
+  "description": "API de qualidade da água em rios (Node.js + Express + MySQL)",
+  "type": "module",
+  "main": "dist/src/server.js",
+  "scripts": {
+    "start": "node dist/src/server.js",
+    "dev": "tsx watch src/server.ts",
+    "import": "tsx scripts/import.ts",
+    "seed:admin": "tsx scripts/seed-admin.ts",
+    "test:auth": "tsx tests/auth.test.ts",
+    "test:parse": "tsx tests/parse-brazilian.test.ts",
+    "test:qualidade": "tsx tests/qualidadeScore.test.ts",
+    "test:coordKey": "tsx src/lib/coordKey.test.ts",
+    "build": "tsc"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "ioredis": "^5.4.1",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.1.1",
+    "mysql2": "^3.11.0",
+    "pino": "^9.4.0",
+    "pino-pretty": "^11.2.2",
+    "xlsx": "^0.18.5",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.1.0",
+    "@types/node": "^25.6.0",
+    "@types/supertest": "^7.2.0",
+    "supertest": "^7.2.2",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  }
+}
